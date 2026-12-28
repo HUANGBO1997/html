@@ -1,0 +1,369 @@
+{
+  "name": "生活里",
+  "branch": "社区店",
+  "address": "",
+  "phone": "",
+  "wechat": "",
+  "area": "本社区内",
+  "open": 9,
+  "close": 20,
+  "deliveryFee": null,
+  "tagline": "健康好物 · 手工小吃 · 常来坐坐",
+  "sections": [
+    {
+      "id": "milk",
+      "name": "澳洲味道系列",
+      "short": "澳洲味道",
+      "art": "s0",
+      "description": "澳洲草饲奶粉、纯手工酸奶、纯手工奶棒等各类牛奶美食。真材实料，尽量简单，给家人吃的东西我们不敢马虎。",
+      "visible": true
+    },
+    {
+      "id": "snack",
+      "name": "手工小吃 & 手工饮品",
+      "short": "手工小吃与饮品",
+      "art": "s2",
+      "description": "每天新鲜做的点心、饮品，适合大人解馋、孩子加餐，路过带一份或坐下来歇会儿都行。",
+      "visible": true
+    },
+    {
+      "id": "atomy",
+      "name": "艾多美大众精品",
+      "short": "艾多美",
+      "art": "s3",
+      "description": "店里也精选了一些艾多美的居家好物，包括健康食品、个人护理、护肤、厨房生活品等。都是我们自己用过觉得不错的，厂家直供，正品保障，大家有需要可以来店里看实物，也可以私聊我了解。",
+      "visible": true
+    }
+  ],
+  "products": [
+    {
+      "id": "plain",
+      "group": "milk",
+      "name": "纯手工酸奶",
+      "desc": "细腻醇厚，留住简单的奶香",
+      "unit": "瓶",
+      "price": null,
+      "samplePrice": 12,
+      "art": "m0",
+      "options": [
+        "原味",
+        "另配蜂蜜"
+      ],
+      "featured": true,
+      "visible": true,
+      "sold": false,
+      "tags": [
+        "hand"
+      ]
+    },
+    {
+      "id": "powder",
+      "group": "milk",
+      "name": "澳洲草饲奶粉",
+      "desc": "日常冲饮，也适合搭配早餐",
+      "unit": "份",
+      "price": null,
+      "art": "s0",
+      "options": [],
+      "visible": true,
+      "sold": false,
+      "tags": [
+        "family"
+      ]
+    },
+    {
+      "id": "stick",
+      "featured": true,
+      "group": "milk",
+      "name": "纯手工奶棒",
+      "desc": "小小一支，浓浓奶香",
+      "unit": "支",
+      "price": null,
+      "art": "s1",
+      "options": [],
+      "visible": true,
+      "sold": false,
+      "tags": [
+        "hand"
+      ]
+    },
+    {
+      "id": "berry",
+      "group": "milk",
+      "name": "草莓酸奶杯",
+      "desc": "鲜切草莓，层层果香",
+      "unit": "杯",
+      "price": null,
+      "samplePrice": 16,
+      "art": "m1",
+      "featured": true,
+      "options": [],
+      "visible": false,
+      "sold": false,
+      "tags": [
+        "new"
+      ]
+    },
+    {
+      "id": "oat",
+      "group": "milk",
+      "name": "蓝莓燕麦碗",
+      "desc": "蓝莓、脆燕麦与手作酸奶",
+      "unit": "碗",
+      "price": null,
+      "samplePrice": 18,
+      "art": "m2",
+      "options": [],
+      "visible": false,
+      "sold": false,
+      "tags": [
+        "new"
+      ]
+    },
+    {
+      "id": "tart",
+      "group": "snack",
+      "name": "酥皮蛋挞",
+      "desc": "两只装，层层酥皮裹着嫩滑蛋心",
+      "unit": "份",
+      "price": null,
+      "samplePrice": 10,
+      "art": "m3",
+      "featured": true,
+      "options": [],
+      "visible": false,
+      "sold": false,
+      "tags": [
+        "new"
+      ]
+    },
+    {
+      "id": "cake",
+      "group": "snack",
+      "name": "巴斯克芝士蛋糕",
+      "desc": "焦香表层，绵密芝士",
+      "unit": "块",
+      "price": null,
+      "samplePrice": 19,
+      "art": "m4",
+      "options": [],
+      "visible": false,
+      "sold": false,
+      "tags": [
+        "new"
+      ]
+    },
+    {
+      "id": "mochi",
+      "group": "snack",
+      "name": "草莓大福",
+      "desc": "糯米软皮，包裹整颗草莓",
+      "unit": "份",
+      "price": null,
+      "samplePrice": 12,
+      "art": "m5",
+      "options": [],
+      "visible": false,
+      "sold": false,
+      "tags": [
+        "new"
+      ]
+    },
+    {
+      "id": "tea",
+      "group": "drink",
+      "name": "手打柠檬茶",
+      "desc": "鲜柠檬与清香红茶",
+      "unit": "杯",
+      "price": null,
+      "samplePrice": 12,
+      "art": "m6",
+      "options": [
+        "正常冰",
+        "少冰",
+        "去冰"
+      ],
+      "featured": true,
+      "visible": false,
+      "sold": false,
+      "tags": [
+        "new"
+      ]
+    },
+    {
+      "id": "latte",
+      "group": "drink",
+      "name": "鲜奶拿铁",
+      "desc": "现磨咖啡，柔和奶香",
+      "unit": "杯",
+      "price": null,
+      "samplePrice": 16,
+      "art": "m7",
+      "options": [
+        "热饮",
+        "冰饮"
+      ],
+      "visible": false,
+      "sold": false,
+      "tags": [
+        "new"
+      ]
+    },
+    {
+      "id": "bakes",
+      "group": "snack",
+      "name": "每日手工点心",
+      "desc": "每天新鲜制作，口味以当天出品为准",
+      "unit": "份",
+      "price": null,
+      "art": "s2",
+      "options": [],
+      "tags": [
+        "hand",
+        "new"
+      ],
+      "featured": true,
+      "visible": true,
+      "sold": false
+    },
+    {
+      "id": "cup",
+      "group": "drink",
+      "name": "今日手工饮品",
+      "desc": "坐下来歇一会，问问今天喝什么",
+      "unit": "杯",
+      "price": null,
+      "art": "m6",
+      "options": [],
+      "tags": [
+        "hand"
+      ],
+      "visible": true,
+      "sold": false,
+      "featured": true
+    },
+    {
+      "id": "daily0",
+      "group": "atomy",
+      "name": "健康食品",
+      "desc": "日常饮食搭配",
+      "unit": "件",
+      "price": null,
+      "art": "m8",
+      "options": [],
+      "tags": [
+        "shop"
+      ],
+      "visible": true,
+      "ask": true,
+      "sold": false
+    },
+    {
+      "id": "daily1",
+      "group": "atomy",
+      "name": "个人护理",
+      "desc": "日常清洁与护理",
+      "unit": "件",
+      "price": null,
+      "art": "s3",
+      "options": [],
+      "tags": [
+        "shop"
+      ],
+      "visible": true,
+      "ask": true,
+      "sold": false
+    },
+    {
+      "id": "daily2",
+      "group": "atomy",
+      "name": "护肤",
+      "desc": "了解适合自己的护理用品",
+      "unit": "件",
+      "price": null,
+      "art": "s3",
+      "options": [],
+      "tags": [
+        "shop"
+      ],
+      "visible": true,
+      "ask": true,
+      "sold": false
+    },
+    {
+      "id": "daily3",
+      "group": "atomy",
+      "name": "厨房生活品",
+      "desc": "厨房清洁与家居日用",
+      "unit": "件",
+      "price": null,
+      "art": "s3",
+      "options": [],
+      "tags": [
+        "shop"
+      ],
+      "visible": true,
+      "ask": true,
+      "sold": false
+    }
+  ],
+  "categories": [
+    {
+      "id": "milk",
+      "name": "澳洲味道",
+      "visible": true
+    },
+    {
+      "id": "snack",
+      "name": "手工小吃",
+      "visible": true
+    },
+    {
+      "id": "drink",
+      "name": "手工饮品",
+      "visible": true
+    },
+    {
+      "id": "atomy",
+      "name": "艾多美",
+      "visible": true
+    }
+  ],
+  "tags": [
+    {
+      "id": "hand",
+      "name": "手工制作",
+      "tone": "green",
+      "visible": true
+    },
+    {
+      "id": "new",
+      "name": "今日推荐",
+      "tone": "gold",
+      "visible": true
+    },
+    {
+      "id": "family",
+      "name": "家庭分享",
+      "tone": "rose",
+      "visible": true
+    },
+    {
+      "id": "shop",
+      "name": "到店体验",
+      "tone": "blue",
+      "visible": true
+    }
+  ],
+  "headline": "你好，邻居！",
+  "subhead": "常来坐坐",
+  "ordering": false,
+  "showHours": false,
+  "modes": [
+    true,
+    true,
+    true
+  ],
+  "showFeatured": true,
+  "showSections": true
+}

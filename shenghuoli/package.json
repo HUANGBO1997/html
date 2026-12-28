@@ -1,0 +1,16 @@
+{
+  "name": "shenghuoli-community-shop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "生活里 · 顾客网站与门店管理",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node server/local.mjs",
+    "build": "node tools/build.cjs && node tools/pages.cjs",
+    "demo": "node tools/build.cjs --demo",
+    "test": "node --test tests/store.test.mjs",
+    "worker": "node tools/worker.cjs"
+  }
+}

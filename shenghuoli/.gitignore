@@ -1,0 +1,17 @@
+.local/
+.env
+.env.*
+.dev.vars*
+node_modules/
+dist/
+demo/
+*.sqlite*
+*.db
+*.pem
+*.key
+*.zip
+*.tar.gz
+*.log
+.DS_Store
+*口令*
+*店主专用*

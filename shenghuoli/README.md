@@ -6,8 +6,13 @@
 | --- | --- |
 | 顾客打开或扫码 | [顾客网站](https://shenghuoli-daily.thoughtfuldandelion2.chatgpt.site/) |
 | 店主发布菜单、查看咨询 | [管理后台](https://shenghuoli-daily.thoughtfuldandelion2.chatgpt.site/admin) |
+| 手机单文件预览 | [静态展示，无实时同步](https://huangbo1997.github.io/html/shenghuoli/mobile/) |
 | GitHub Pages 只读项目展示 | [查看展示页](https://huangbo1997.github.io/html/shenghuoli/) |
 | GitHub Pages 店主入口 | [前往正式站登录](https://huangbo1997.github.io/html/shenghuoli/admin/) |
+
+## 手机展示
+
+`mobile/index.html` 独立包含示例图片、样式和公开菜单，打开后不请求正式站，也不收集登录信息。可直接下载到手机上用浏览器查看。该文件是交付时的静态展示，显示九项公开内容，不会随后台发布而更新。若微信或手机网络在页面加载前拦截托管域名，请使用本地版或图文菜单。长期印刷前请在客户实际使用的网络和微信内确认地址可用。
 
 ## 店主用法
 

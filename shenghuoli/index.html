@@ -14,18 +14,8 @@
 </head>
 <body>
  <div id="page">
-  <header id="top"></header>
-  <main id="content" tabindex="-1"><div class="shell home showcase">
-  <div class="top-inner flex apart"><span class="logo" aria-label="生活里"></span><span>生活里 · 社区店</span></div>
-  <div class="hero"><div class="hero-text"><h1><span>你好，邻居！</span><span>常来坐坐</span></h1>
-  <p>健康好物 · 手工小吃 · 常来坐坐</p>
-  <a href="https://shenghuoli-daily.thoughtfuldandelion2.chatgpt.site/" class="button">打开顾客网站</a></div></div>
-  <section class="chapter"><div class="section-title"><h2>店里有什么？</h2></div>
-  <div class="block"><h3>澳洲味道系列</h3><p>澳洲草饲奶粉、手工酸奶和奶棒，给家人一份简单的好味道。</p>
-  <h3>手工小吃与手工饮品</h3><p>路过带一份，或来店里坐坐，尝尝新鲜做的点心和饮品。</p>
-  <h3>艾多美大众精品</h3><p>到店看看我们精选的居家好物。</p></div>
-  <div id="connection" role="status">正在同步门店菜单…</div></section>
-</div></main>
+  <div id="gallery-status" role="status" style="padding:7px 9px;background:#eaf1e3;color:#345741;text-align:center;font-size:12px;line-height:1.6"><span>展示菜单 · 供应及价格请向门店确认</span>　<a href="./mobile/" style="color:#075239;text-decoration:underline">轻量版</a></div><header id="top"></header>
+  <main id="content" tabindex="-1"><div class="shell home showcase"><div class="top-inner flex apart"><span class="logo" aria-label="生活里"></span><span>生活里 · 社区店</span></div><div class="hero"><div class="hero-text"><h1><span>你好，邻居！</span><span>常来坐坐</span></h1><p>健康好物 · 手工小吃 · 常来坐坐</p><a href="./mobile/" class="button">看看菜单</a></div></div><section class="chapter"><div class="section-title"><h2>店里有什么？</h2></div><div class="block"><h3>澳洲味道</h3><p>纯手工酸奶、澳洲草饲奶粉、纯手工奶棒</p><h3>手工小吃</h3><p>每日手工点心</p><h3>手工饮品</h3><p>今日手工饮品</p><h3>艾多美</h3><p>健康食品、个人护理、护肤、厨房生活品</p></div></section></div></main>
   <div id="cartbar"></div>
   <nav id="tabs" aria-label="主导航"></nav>
  </div>
@@ -33,19 +23,7 @@
  <div id="toast" role="status" aria-live="polite" hidden></div>
  <script src="public/domain.js"></script>
  <script src="public/ui.js"></script>
- <template id="backup"><div class="shell home showcase">
-  <div class="top-inner flex apart"><span class="logo" aria-label="生活里"></span><span>生活里 · 社区店</span></div>
-  <div class="hero"><div class="hero-text"><h1><span>你好，邻居！</span><span>常来坐坐</span></h1>
-  <p>健康好物 · 手工小吃 · 常来坐坐</p>
-  <a href="https://shenghuoli-daily.thoughtfuldandelion2.chatgpt.site/" class="button">打开顾客网站</a></div></div>
-  <section class="chapter"><div class="section-title"><h2>店里有什么？</h2></div>
-  <div class="block"><h3>澳洲味道系列</h3><p>澳洲草饲奶粉、手工酸奶和奶棒，给家人一份简单的好味道。</p>
-  <h3>手工小吃与手工饮品</h3><p>路过带一份，或来店里坐坐，尝尝新鲜做的点心和饮品。</p>
-  <h3>艾多美大众精品</h3><p>到店看看我们精选的居家好物。</p></div>
-  <div id="connection" role="status">当前网络未能同步实时菜单。以上为店铺介绍，供应情况请在顾客网站确认。<div class="contact-tools">
-  <a href="https://shenghuoli-daily.thoughtfuldandelion2.chatgpt.site/" class="button">打开顾客网站</a><button type="button" class="button outline" data-act="retry">重新连接</button>
-  </div></div></section>
-</div></template>
- <script src="public/app.js"></script>
+ <script type="application/json" id="gallery-catalog">{"name":"生活里","branch":"社区店","address":"","phone":"","wechat":"","open":9,"close":20,"showHours":false,"tagline":"健康好物 · 手工小吃 · 常来坐坐","headline":"你好，邻居！","subhead":"常来坐坐","area":"本社区内","deliveryFee":null,"modes":[true,true,true],"showOrderTab":false,"showMineTab":true,"showTags":true,"showFeatured":true,"showSections":true,"ordering":false,"products":[{"id":"plain","name":"纯手工酸奶","visible":true,"group":"milk","desc":"细腻醇厚，留住简单的奶香","unit":"瓶","price":null,"art":"m0","image":"","options":["原味","另配蜂蜜"],"featured":true,"sold":false,"ask":false,"tags":["hand"]},{"id":"powder","name":"澳洲草饲奶粉","visible":true,"group":"milk","desc":"日常冲饮，也适合搭配早餐","unit":"份","price":null,"art":"s0","image":"","options":[],"featured":false,"sold":false,"ask":false,"tags":["family"]},{"id":"stick","name":"纯手工奶棒","visible":true,"group":"milk","desc":"小小一支，浓浓奶香","unit":"支","price":null,"art":"s1","image":"","options":[],"featured":true,"sold":false,"ask":false,"tags":["hand"]},{"id":"bakes","name":"每日手工点心","visible":true,"group":"snack","desc":"每天新鲜制作，口味以当天出品为准","unit":"份","price":null,"art":"s2","image":"","options":[],"featured":true,"sold":false,"ask":false,"tags":["hand","new"]},{"id":"cup","name":"今日手工饮品","visible":true,"group":"drink","desc":"坐下来歇一会，问问今天喝什么","unit":"杯","price":null,"art":"m6","image":"","options":[],"featured":true,"sold":false,"ask":false,"tags":["hand"]},{"id":"daily0","name":"健康食品","visible":true,"group":"atomy","desc":"日常饮食搭配","unit":"件","price":null,"art":"m8","image":"","options":[],"featured":false,"sold":false,"ask":true,"tags":["shop"]},{"id":"daily1","name":"个人护理","visible":true,"group":"atomy","desc":"日常清洁与护理","unit":"件","price":null,"art":"s3","image":"","options":[],"featured":false,"sold":false,"ask":true,"tags":["shop"]},{"id":"daily2","name":"护肤","visible":true,"group":"atomy","desc":"了解适合自己的护理用品","unit":"件","price":null,"art":"s3","image":"","options":[],"featured":false,"sold":false,"ask":true,"tags":["shop"]},{"id":"daily3","name":"厨房生活品","visible":true,"group":"atomy","desc":"厨房清洁与家居日用","unit":"件","price":null,"art":"s3","image":"","options":[],"featured":false,"sold":false,"ask":true,"tags":["shop"]}],"tags":[{"id":"hand","name":"手工制作","visible":true,"tone":"green"},{"id":"new","name":"今日推荐","visible":true,"tone":"gold"},{"id":"family","name":"家庭分享","visible":true,"tone":"rose"},{"id":"shop","name":"到店体验","visible":true,"tone":"blue"}],"categories":[{"id":"milk","name":"澳洲味道","visible":true},{"id":"snack","name":"手工小吃","visible":true},{"id":"drink","name":"手工饮品","visible":true},{"id":"atomy","name":"艾多美","visible":true}],"sections":[{"id":"milk","name":"澳洲味道系列","visible":true,"short":"澳洲味道","art":"s0","image":"","description":"澳洲草饲奶粉、纯手工酸奶、纯手工奶棒等各类牛奶美食。真材实料，尽量简单，给家人吃的东西我们不敢马虎。"},{"id":"snack","name":"手工小吃 & 手工饮品","visible":true,"short":"手工小吃与饮品","art":"s2","image":"","description":"每天新鲜做的点心、饮品，适合大人解馋、孩子加餐，路过带一份或坐下来歇会儿都行。"},{"id":"atomy","name":"艾多美大众精品","visible":true,"short":"艾多美","art":"s3","image":"","description":"店里也精选了一些艾多美的居家好物，包括健康食品、个人护理、护肤、厨房生活品等。都是我们自己用过觉得不错的，厂家直供，正品保障，大家有需要可以来店里看实物，也可以私聊我了解。"}]}</script><template id="backup"><div class="shell home showcase"><div class="top-inner flex apart"><span class="logo" aria-label="生活里"></span><span>生活里 · 社区店</span></div><div class="hero"><div class="hero-text"><h1><span>你好，邻居！</span><span>常来坐坐</span></h1><p>健康好物 · 手工小吃 · 常来坐坐</p><a href="./mobile/" class="button">看看菜单</a></div></div><section class="chapter"><div class="section-title"><h2>店里有什么？</h2></div><div class="block"><h3>澳洲味道</h3><p>纯手工酸奶、澳洲草饲奶粉、纯手工奶棒</p><h3>手工小吃</h3><p>每日手工点心</p><h3>手工饮品</h3><p>今日手工饮品</p><h3>艾多美</h3><p>健康食品、个人护理、护肤、厨房生活品</p></div></section></div></template>
+ <script src="public/app.js?v=2"></script>
 </body>
 </html>

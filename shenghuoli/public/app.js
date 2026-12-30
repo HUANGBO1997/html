@@ -70,6 +70,13 @@
       storage.set('bag', keep)
     }
   }
+  function galleryStatus(connected) {
+    const banner = $('#gallery-status')
+    if (!banner || !isGallery) return
+    banner.hidden = connected
+    const caption = banner.querySelector('span')
+    if (caption && !connected) caption.textContent = '展示菜单 · 供应及价格请向门店确认'
+  }
   async function sync(first = false) {
     if (sync.busy || working) return
     sync.busy = true
@@ -93,7 +100,9 @@
         s.changed = false
         if (!first) render()
       }
+      if (result.revision === s.rev) galleryStatus(true)
     } catch (e) {
+      galleryStatus(false)
       if (first) throw e
     } finally {
       sync.busy = false
@@ -1006,8 +1015,16 @@
         readRoute()
         return
       }
-      await sync(true)
-      readRoute()
+      const firstMenu = isGallery && $('#gallery-catalog')
+      if (firstMenu) {
+        // 不等待跨域请求。展示版先读内嵌菜单，能联系门店时再更新。
+        apply(JSON.parse(firstMenu.textContent), 0)
+        readRoute()
+        sync()
+      } else {
+        await sync(true)
+        readRoute()
+      }
       if (!offline) setInterval(poll, 30000)
       document.addEventListener('visibilitychange', poll)
     } catch (e) {

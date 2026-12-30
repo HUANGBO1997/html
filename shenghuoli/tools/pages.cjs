@@ -35,17 +35,12 @@ const home = src
   .replace('<header id="top">',banner+'<header id="top">')
   .replace('<script src="public/app.js"></script>',()=>support+'\n <script src="public/app.js?v=2"></script>')
   .replace('<title>', '<title>项目展示 · ')
-const redirect=`<!doctype html>
-<html lang="zh-CN"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
-<meta http-equiv="refresh" content="0;url=${origin}/admin">
-<title>生活里 · 店主入口</title><link rel="stylesheet" href="../public/app.css">
-</head><body><main class="empty"><span class="logo"></span><h1>生活里店铺管理</h1>
-<p>即将打开店铺管理网站。请核对地址后再输入口令。</p>
-<a class="button" href="${origin}/admin" rel="noreferrer">进入管理后台</a>
-<p class="muted">${origin}/admin</p>
-</main></body></html>`
+// 店主入口在原站受限时也可编辑只读展示副本，只有在 GitHub 完成提交才会发布。
+const mobile=fs.readFileSync(path.join(root,'mobile/index.html'),'utf8')
+const editor=fs.readFileSync(path.join(root,'tools/mobile-editor.html'),'utf8')
+  .replace('__STORE_ORIGIN__',origin)
+  .replace('__BUILTIN_MENU__',()=>JSON.stringify(mobile).replaceAll('<','\\u003c'))
+  .replace('/* EDITOR_LOGIC */',()=>fs.readFileSync(path.join(root,'tools/mobile-editor.js'),'utf8'))
 fs.mkdirSync(path.join(root,'admin'),{recursive:true})
 fs.writeFileSync(path.join(root,'index.html'),home)
-fs.writeFileSync(path.join(root,'admin/index.html'),redirect)
+fs.writeFileSync(path.join(root,'admin/index.html'),editor)

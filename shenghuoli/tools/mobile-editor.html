@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#faf9f3">
+<title>生活里 · 手机菜单编辑</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--ink:#19382b;--gr:#11583e;--soft:#e6f0e2;--rule:#e5e9df;--dim:#5b7164;--bg:#f8f8f1}
+body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.6 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3,p{margin:0}button,input,select,textarea{color:inherit;font:inherit;min-width:0}
+button,a,.import{touch-action:manipulation}
+button,.btn,.import{font-weight:600;border:0;border-radius:14px;padding:10px 15px;min-height:43px;display:inline-flex;align-items:center;justify-content:center;background:var(--soft);color:var(--gr);cursor:pointer;line-height:1.4;text-decoration:none}
+button:active,.btn:active{transform:translateY(1px)}button:disabled{opacity:.42;cursor:default}
+.primary,.tabs [aria-pressed=true]{background:var(--gr);color:white}
+:focus-visible{outline:3px solid #ce973e;outline-offset:2px}
+a{color:var(--gr);text-underline-offset:3px}
+header,main,.dock>div{width:min(930px,100%);margin:auto;padding:0 20px}
+header,.line,.tools,.tabs{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.line,header{justify-content:space-between}
+header{padding-block:22px 18px}.brand{width:96px;height:47px;background:var(--brand) center 49% /124% auto no-repeat;mix-blend-mode:multiply;filter:brightness(1.15) contrast(1.04)}
+header a{font-size:14px}
+main{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+.intro{padding:24px 26px;background:#e5efdd;border-radius:27px;display:grid;gap:16px;grid-template-columns:1fr auto;align-items:center}
+h1{font-size:clamp(24px,4.3vw,32px);line-height:1.35;letter-spacing:.02em}h2{font-size:19px}h3{font-size:17px}
+.intro p{font-size:14px;margin-top:6px;max-width:500px;color:#415e47}
+.count{font-weight:600;color:var(--gr);font-size:14px}.count strong{font-weight:650;font-size:38px;line-height:1.2;letter-spacing:-.06em;margin-right:4px}
+.tabs{margin:23px 0 16px;gap:6px;flex-wrap:nowrap}.tabs button{border-radius:30px;background:transparent;padding:10px 20px}
+.panel,.entry,.note{padding:18px 20px;background:white;border-radius:21px;margin:11px 0;border:1px solid var(--rule)}
+.note{color:#81552c;background:#fff2dc;font-size:14px;border:0}
+.muted,.hint{font-size:13px;color:var(--dim)}.hint{margin-top:7px}
+.tools{margin:12px 0}.tools button,.tools .btn{font-size:14px}
+.tools input{flex:1;width:100%;min-width:120px}
+label{display:block;font-size:14px;font-weight:600;min-width:0}
+input:not([type=checkbox]),select,textarea{display:block;margin:5px 0 0;padding:10px 12px;background:#fafbf8;border:1px solid #dce5da;border-radius:12px;width:100%;font-size:16px;font-weight:400;min-height:45px}
+textarea{resize:vertical}input[type=checkbox]{accent-color:var(--gr);height:19px;width:19px;margin:0}
+.tools input:not([type=checkbox]){margin-top:0}
+.check{display:inline-flex;align-items:center;gap:7px;padding:7px 1px;font-size:14px;font-weight:500;cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:15px 0 6px}
+.wide{grid-column:1/-1}
+.entry{padding:14px 17px}.head{display:flex;align-items:center;gap:13px}
+.title{display:flex;flex:1;padding:0;gap:13px;min-width:0;justify-content:flex-start;color:var(--ink);text-align:left;background:transparent;font-weight:600}
+.title>span{min-width:0;overflow-wrap:anywhere}.title small{display:block;font-size:13px;color:var(--dim);font-weight:400;margin-top:4px}
+.photo{flex:none;width:64px;height:64px;border-radius:15px;background-repeat:no-repeat;background-color:#f4f1e9}
+.dish{background-image:var(--dish);background-size:305% auto}.shelf{background-image:var(--shelf);background-size:203% auto}
+.title[aria-expanded=true] .chev{display:inline-block;transform:rotate(90deg)}
+.chev{font-size:19px;padding-left:5px;color:#7d9683}
+.off .title,.off .check:not(.switch){opacity:.63}
+.switch{font-size:12px;flex:none;flex-direction:column;gap:3px}
+.switch input{appearance:none;-webkit-appearance:none;border-radius:20px;padding:3px;height:25px;width:44px;background:#a6b1ab;transition:background .15s}
+.switch input:checked{background:var(--gr)}
+.switch input:before{content:"";display:block;width:19px;height:19px;border-radius:50%;background:white;transition:transform .15s}
+.switch input:checked:before{transform:translateX(19px)}
+.taglist{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:5px}
+.sort{gap:7px}.sort button{font-size:13px;padding:8px 13px;min-height:39px}
+.dock{background:#fcfcf8fa;border-top:1px solid var(--rule);position:fixed;bottom:0;left:0;right:0;padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px));z-index:3}
+.dock>div{display:flex;gap:10px;align-items:center}.dock .muted{margin-right:auto}.dock button{padding:12px 20px}
+#dialog{position:fixed;inset:0;z-index:8;display:grid;place-items:center;padding:15px;background:#132e246b}
+#dialog section{background:#fffefb;max-height:92vh;max-height:92dvh;overflow:auto;width:min(525px,100%);border-radius:23px;padding:20px}
+#dialog .line{margin-bottom:14px}.steps{padding-left:22px}.steps li{margin-bottom:12px}.steps .btn{margin:7px 0}
+#dialog iframe{width:100%;border:1px solid #e3e7dd;border-radius:16px;height:72vh;height:72dvh;display:block}
+#msg{position:fixed;bottom:calc(98px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);width:max-content;max-width:90%;padding:12px 17px;color:white;background:#183e30;border-radius:14px;z-index:10}
+[hidden]{display:none!important}strong,code{overflow-wrap:anywhere}#state{overflow-wrap:anywhere}.end{padding-top:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:9px}.end a{font-size:13px}
+@media(min-width:750px){.tools input{max-width:388px}.entry{padding:16px 21px}.photo{width:74px;height:74px}.tools{justify-content:space-between}.switch{flex-direction:row-reverse;gap:9px}.panel,.entry{margin:14px 0}}
+@media(max-width:520px){header,main,.dock>div{padding-inline:15px}.intro{padding:20px;grid-template-columns:1fr;gap:12px}.count strong{font-size:23px}.tabs{margin:17px 0 10px}.tabs button{flex:1;padding-inline:5px}.entry{padding:13px}.title,.head{gap:10px}.photo{width:55px;height:55px}.dock button{padding:11px 10px;flex:1}.dock .muted{display:none}.panel{padding:15px}.tools button,.tools .btn,.import{padding:10px}.tools input{min-width:100px}.grid{gap:10px}.grid .long{grid-column:1/-1}.steps{font-size:14px}#dialog{padding:10px}#dialog section{padding:15px}#state{font-size:12px}}
+</style>
+</head>
+<body>
+<header><div class="brand" role="img" aria-label="生活里"></div><a href="../mobile/" target="_blank" rel="noopener noreferrer">查看手机菜单 ↗</a></header>
+<main>
+<section class="intro"><div><h1>手机菜单编辑</h1><p>编辑和预览只在本机进行。要更新绿底二维码里的菜单，需由仓库管理员提交发布文件。</p></div><div class="count" id="count"></div></section>
+<div class="hint" id="state" role="status">正在读取公开菜单…</div>
+<noscript><p class="note">请在支持 JavaScript 的浏览器中使用编辑器。</p></noscript>
+<div class="tabs" role="group" aria-label="编辑内容"><button data-tab="products" aria-pressed="true">商品管理</button><button data-tab="tags" aria-pressed="false">分类与标签</button><button data-tab="data" aria-pressed="false">草稿与导入</button></div>
+<div id="tools" class="tools"><input type="search" id="query" placeholder="搜索商品名称" aria-label="搜索商品名称"><button data-do="new" class="primary">＋ 新增商品</button></div>
+<div id="list"></div>
+<div class="end"><span class="muted">本页不要求输入口令，不接收订单。</span><a href="__STORE_ORIGIN__/admin" target="_blank" rel="noopener noreferrer">原站实时后台（部分网络受限）↗</a></div>
+</main>
+<div class="dock"><div><span class="muted">发布前请核对名称、图片和价格</span><button data-do="draft">保存草稿</button><button data-do="preview">预览</button><button class="primary" data-do="export">导出与发布</button></div></div>
+<div id="dialog" hidden><section role="dialog" aria-modal="true" aria-labelledby="dialogtitle"><div class="line"><h2 id="dialogtitle"></h2><button data-do="close">关闭</button></div><div id="inside"></div></section></div>
+<div id="msg" role="status" hidden></div>
+<script type="application/json" id="source">__BUILTIN_MENU__</script>
+<script>
+/* EDITOR_LOGIC */
+</script></body></html>

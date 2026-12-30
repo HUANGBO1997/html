@@ -1,20 +1,28 @@
 # 生活里 · 社区店
 
-沿用门店「生活里 / in daily life」标志的移动优先网站。手机和电脑均可使用。顾客无需注册。门店管理使用单独的登录页面，所有写操作都需要服务器验证。项目没有接入在线支付。
+沿用「生活里 / in daily life」品牌标志。顾客无需注册。手机展示只读，无在线下单或支付。原站保留独立管理后台。请先核对商品、价格、实拍照片和经营资料。
 
 | 用途 | 入口 |
 | --- | --- |
-| 顾客打开或扫码 | [顾客网站](https://shenghuoli-daily.thoughtfuldandelion2.chatgpt.site/) |
-| 店主发布菜单、查看咨询 | [管理后台](https://shenghuoli-daily.thoughtfuldandelion2.chatgpt.site/admin) |
-| 手机单文件预览 | [静态展示，无实时同步](https://huangbo1997.github.io/html/shenghuoli/mobile/) |
-| GitHub Pages 只读项目展示 | [查看展示页](https://huangbo1997.github.io/html/shenghuoli/) |
-| GitHub Pages 店主入口 | [前往正式站登录](https://huangbo1997.github.io/html/shenghuoli/admin/) |
+| 顾客扫码，已在异地手机微信实测 | [手机菜单](https://huangbo1997.github.io/html/shenghuoli/mobile/) |
+| 店主改绿底二维码里的菜单 | [手机菜单编辑](https://huangbo1997.github.io/html/shenghuoli/admin/) |
+| 有连接时同步原站的只读项目展示 | [同步展示](https://huangbo1997.github.io/html/shenghuoli/) |
+| 原站实时顾客页，部分网络可能拦截 | [实时网站](https://shenghuoli-daily.thoughtfuldandelion2.chatgpt.site/) |
+| 原站发布、处理顾客咨询和订单 | [实时后台](https://shenghuoli-daily.thoughtfuldandelion2.chatgpt.site/admin) |
 
-## 手机展示
+## 绿底二维码与手机菜单
 
-`mobile/index.html` 独立包含示例图片、样式和公开菜单，打开后不请求正式站，也不收集登录信息。可直接下载到手机上用浏览器查看。该文件是交付时的静态展示，显示九项公开内容，不会随后台发布而更新。同目录下的 globalping-menu.html 是该文件的同内容检测副本，更新手机版时请一同替换。若微信或手机网络在页面加载前拦截托管域名，请使用本地版或图文菜单。长期印刷前请在客户实际使用的网络和微信内确认地址可用。
+手机入口 mobile/index.html 是一份自包含的公开 HTML。交付时有 9 件商品，能按分类和标签筛选、搜索和收藏。首次打开后浏览操作不依赖其他域名。不会自动跟随原站的后台发布更新。只向顾客分享表中第一行的网址或绿底扫码卡。
 
-## 店主用法
+1. 打开「手机菜单编辑」。页面会尝试读取同一仓库的最新手机菜单，失败时标明使用内置版本。可直接修改商品、价格说明、展示状态、标签及排序。也能在「草稿与导入」中读取原站导出的配置文件。仅导入菜单展示相关字段，使用内置示意图。请自行核对价格和介绍，特别是多规格商品。
+2. 点「保存草稿」保留隐藏项及其关联。本机草稿只在当前浏览器保存，换设备请先下载草稿备份。只有显示的商品、分类及关联的可见标签会进入顾客菜单。首页介绍仍沿用品牌文案，隐藏商品不等于删去所有文案提及。没有可见商品的原栏目会从首页去掉。
+3. 点「预览」核对内容，再点「导出与发布」下载 index.html。**不要上传 JSON 草稿、口令或个人资料。** 如在微信中无法下载，请用系统浏览器打开编辑页。
+4. 有写入权限的管理员在 [上传页](https://github.com/HUANGBO1997/html/upload/master/shenghuoli/mobile) 将文件提交至 master 分支的 shenghuoli/mobile/index.html。确认差异仅涉及此文件，提交后待 Pages 部署成功，再用原二维码复核。文件名若带序号，请先改回 index.html。也可以从 [目标文件夹](https://github.com/HUANGBO1997/html/tree/master/shenghuoli/mobile) 选择添加文件、上传文件。详见 [GitHub 官方上传说明](https://docs.github.com/zh/repositories/working-with-files/managing-files/adding-a-file-to-a-repository)。
+5. 编辑器只做本机编辑。访客可以试用，写入权限由 GitHub 管理。编辑器不收取 GitHub 令牌和管理口令。重新读取线上菜单只会得到已公开的项目，需要恢复隐藏项时请使用自己的本机草稿或配置备份。
+
+同目录的 globalping-menu.html 仅记录首次交付时的公开测试副本，方便复核当时的连通性。二维码只指向 mobile/，不会从测试副本加载数据。更换仓库、分支或域名时，请一并修改 tools/mobile-editor.js 的发布链接、public/admin.js 的门店绑定与分享链接，并重新生成二维码。
+
+## 原站后台用法
 
 1. 打开管理后台，在核对域名后使用单独交付的管理口令登录。口令只在本次打开的后台页面内存中使用。不要发给顾客、写入源码、截图或放到仓库里。
 2. 在「商品菜单」新增或编辑商品，可设置价格、单位、规格、分类、配图、商品标签、首页推荐、仅供咨询、售罄和前台展示。价格留空显示「门店确认」，填 0 代表零元。实拍图在浏览器压缩后上传。未发布的更改可以点「放弃」撤销。
@@ -32,7 +40,7 @@
 - 手工小吃和手工饮品分别有独立菜单分类。「店里有什么？」保留三段品牌介绍。
 - 艾多美大众精品包含健康食品、个人护理、护肤与厨房生活品四个咨询方向。
 - 线上初始状态公开九项，另有七项默认关闭的商品例子供店主修改。资料未提供的价格和联系信息没有代填。商品图、插画及部分规格仅供示意，发布新菜单前请逐项核实。项目仓库中的初始配置和素材公开可见，不用于保存任何个人资料。
-- GitHub Pages 只做只读展示，读取正式站公开菜单。先从页面内置的公开样例菜单加载，服务可达时自动同步。同步失败时显示展示提示，顾客仍可搜索和筛选。管理入口转至正式站，口令、订单和照片均不提交给 GitHub。
+- GitHub Pages 只做只读展示，读取正式站公开菜单。先从页面内置的公开样例菜单加载，服务可达时自动同步。同步失败时显示展示提示，顾客仍可搜索和筛选。手机编辑器与正式后台各自独立。请勿将口令、订单和顾客资料提交给 GitHub。
 
 ## 目录说明
 
@@ -46,7 +54,7 @@
 | `server/local.mjs` | Node 本地服务、SQLite 和本机图片存储 |
 | `server/entry.mjs` | 线上 Worker 请求路由与页面响应 |
 | `tools/`、`tests/` | 构建工具与自动检查 |
-| `index.html`、`admin/index.html` | GitHub Pages 项目展示入口和管理跳转入口 |
+| `index.html`、`admin/index.html` | GitHub Pages 项目展示入口和独立手机菜单编辑器 |
 | `LICENSES.md`、`public/OFL.txt` | 第三方组件与字体许可 |
 
 ## 本地运行
@@ -78,4 +86,4 @@ node tools/worker.cjs
 
 正式站通过独立服务运行，使用 D1 数据库绑定 `DB` 和对象存储绑定 `BUCKET`。菜单首次发布前读取种子数据，之后以数据库中的版本为准。服务端校验价格、规格、状态和菜单版本，顾客查询使用浏览器随机标识。未接入跨设备会员账户。请在业务启用前确定联系资料的保存期限、删除流程及备份计划，避免共用设备留存联系资料。
 
-如需迁移，可在独立 Worker 环境将 `dist/wrangler.example.json` 复制为 `wrangler.json`，填写自有数据库 ID、桶名和服务名。为新空库运行一次 `dist/schema.sql`，绑定 `DB`、`BUCKET` 和静态目录 `ASSETS`。使用托管方的 Secret 功能注入新的随机 `SHOP_MANAGER_KEY`。切勿复用生产口令作本地测试。不要把 `.local`、密钥、用户订单、环境文件或真实顾客信息提交到 Git。线上菜单日常更新只需在后台发布，不需要重新提交源码。更新 GitHub 上的源文件不会自动重新部署独立服务。
+如需迁移，可在独立 Worker 环境将 `dist/wrangler.example.json` 复制为 `wrangler.json`，填写自有数据库 ID、桶名和服务名。为新空库运行一次 `dist/schema.sql`，绑定 `DB`、`BUCKET` 和静态目录 `ASSETS`。使用托管方的 Secret 功能注入新的随机 `SHOP_MANAGER_KEY`。切勿复用生产口令作本地测试。不要把 `.local`、密钥、用户订单、环境文件或真实顾客信息提交到 Git。原站菜单的日常更新只需在原站后台发布，绿底码展示的静态菜单仍需单独处理。更新 GitHub 上的源文件不会自动重新部署独立服务。

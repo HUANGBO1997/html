@@ -251,17 +251,35 @@
  </div>
  <div class="block backup"><h2>数据备份</h2><p class="muted">下载当前菜单、标签和门店资料，不包含顾客订单和管理口令。</p><div class="flex">${button('导出配置', 'export', 'button outline')}<label class="button outline">导入配置<input type="file" id="restore" accept=".json,application/json" hidden></label></div></div>`
   }
+  // 只有当前门店的正式站使用配套的展示入口，其他自托管站点沿用自己的域名。
+  const paired = location.hostname === 'shenghuoli-daily.thoughtfuldandelion2.chatgpt.site'
+  const pagesBase = 'https://huangbo1997.github.io/html/shenghuoli/'
+  const sharePages = [
+    ...(paired ? [
+      { name: '手机展示', url: pagesBase + 'mobile/', file: '微信手机菜单',
+        note: '独立菜单，支持分类、标签和收藏。只展示发布到 GitHub 的版本，后台改动不会自动同步。' },
+      { name: '同步展示', url: pagesBase, file: '同步展示',
+        note: '先显示内置菜单，能连接实时网站时同步最新商品和标签。连接失败时保留展示版，不接单。' }
+    ] : []),
+    { name: '实时网站', url: remote, file: '实时网站',
+      note: paired ? '使用门店原站，部分网络会遇到 Cloudflare 拦截。请先用顾客的手机测试。' : '显示门店发布的最新菜单，请先用手机测试再分享。' }
+  ]
+  let shareIndex = 0
   function share() {
     if (offline) return '<p class="notice">本机演示不生成网络二维码。请在正式网址使用此功能。</p>'
+    const target = sharePages[shareIndex]
     const qr = qrcode(0, 'M')
-    qr.addData(remote)
+    qr.addData(target.url)
     qr.make()
-    return `<div class="block share-card">
-   ${logo()}<h2>手机扫码，逛逛生活里</h2>
-   <div class="qrcode">${qr.createSvgTag(6, 24)}</div>
-   <p class="muted">${esc(remote)}</p>
-   <div class="flex">${button('复制顾客链接', 'copy', 'button outline')}${button('下载二维码', 'qr')}</div>
-  </div>`
+    const tabs = paired ? '<div role="group" aria-label="选择顾客入口" style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:18px auto 10px">' +
+      sharePages.map((item, i) => button(item.name, 'share-type', 'button small-button' + (i === shareIndex ? '' : ' outline'),
+        'data-index="' + i + '" aria-pressed="' + (i === shareIndex) + '" style="padding:10px 11px;font-size:14px"')).join('') + '</div>' : ''
+    return '<div class="block share-card" style="padding:26px clamp(12px,3vw,34px)">' +
+      logo() + '<h2>扫码逛逛生活里</h2>' + tabs +
+      '<p class="muted" style="margin:12px 0;line-height:1.7" role="status">' + esc(target.note) + '</p>' +
+      '<div class="qrcode" aria-label="' + esc(target.name) + '二维码">' + qr.createSvgTag(6,24) + '</div>' +
+      '<a class="muted" style="display:block;overflow-wrap:anywhere;font-size:14px" href="' + esc(target.url) + '" target="_blank" rel="noopener noreferrer">' + esc(target.url) + '</a>' +
+      '<div class="flex">' + button('复制顾客链接','copy','button outline') + button('下载二维码','qr') + '</div></div>'
   }
   function salePanel() {
     const rules = rulesFor(data)
@@ -708,12 +726,21 @@
       case 'export':
         exportData()
         return
+      case 'share-type': {
+        const next = Number(btn.dataset.index)
+        if (!Number.isInteger(next) || !sharePages[next] || offline) return
+        shareIndex = next
+        render()
+        const active = document.querySelector('[data-act="share-type"][aria-pressed="true"]')
+        if (active) active.focus({ preventScroll: true })
+        return
+      }
       case 'copy':
-        await copy(remote)
+        await copy(sharePages[shareIndex].url)
         return
       case 'qr': {
         const qr = qrcode(0, 'M')
-        qr.addData(remote)
+        qr.addData(sharePages[shareIndex].url)
         qr.make()
         const cells = qr.getModuleCount(),
           edge = (cells + 8) * 20
@@ -726,7 +753,7 @@
         for (let y = 0; y < cells; y++)
           for (let x = 0; x < cells; x++)
             if (qr.isDark(y, x)) ctx.fillRect((x + 4) * 20, (y + 4) * 20, 20, 20)
-        download(c.toDataURL('image/png'), '生活里-顾客扫码.png')
+        download(c.toDataURL('image/png'), '生活里-' + sharePages[shareIndex].file + '码.png')
         return
       }
       case 'active':
